@@ -67,7 +67,7 @@ class MainActivity : AppCompatActivity() {
             setPadding(0, 16, 0, 40)
             setOnCheckedChangeListener { _, isChecked ->
                 if (isChecked && !Settings.canDrawOverlays(this@MainActivity)) {
-                    isChecked = false
+                    this@apply.isChecked = false
                     requestOverlayPermission()
                     return@setOnCheckedChangeListener
                 }
