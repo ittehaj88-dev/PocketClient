@@ -9,13 +9,14 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import com.google.android.material.materialswitch.MaterialSwitch
+import androidx.appcompat.widget.SwitchCompat
 
 class MainActivity : AppCompatActivity() {
 
     private val bedrockPackage = "com.mojang.minecraftpe"
-    private lateinit var fullbrightSwitch: MaterialSwitch
-    private lateinit var zoomSwitch: MaterialSwitch
+    private lateinit var fullbrightSwitch: SwitchCompat
+    private lateinit var zoomSwitch: SwitchCompat
+    private var ignoreZoomChange = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -42,7 +43,7 @@ class MainActivity : AppCompatActivity() {
             setPadding(0, 0, 0, 36)
         }
 
-        fullbrightSwitch = MaterialSwitch(this).apply {
+        fullbrightSwitch = SwitchCompat(this).apply {
             text = "  Fullbright Toggle"
             textSize = 18f
             setTextColor(0xFFFFFFFF.toInt())
@@ -59,15 +60,19 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        zoomSwitch = MaterialSwitch(this).apply {
+        zoomSwitch = SwitchCompat(this).apply {
             text = "  Zoom Floating Button"
             textSize = 18f
             setTextColor(0xFFFFFFFF.toInt())
             isChecked = prefs.getBoolean("zoom_enabled", false)
             setPadding(0, 16, 0, 40)
             setOnCheckedChangeListener { _, isChecked ->
+                if (ignoreZoomChange) return@setOnCheckedChangeListener
+
                 if (isChecked && !Settings.canDrawOverlays(this@MainActivity)) {
+                    ignoreZoomChange = true
                     this@apply.isChecked = false
+                    ignoreZoomChange = false
                     requestOverlayPermission()
                     return@setOnCheckedChangeListener
                 }
