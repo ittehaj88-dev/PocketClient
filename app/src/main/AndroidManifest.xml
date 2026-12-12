@@ -7,7 +7,7 @@
         android:allowBackup="true"
         android:label="Pocket Client"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Material3.Dark.NoActionBar">
+        android:theme="@style/Theme.AppCompat.NoActionBar">
 
         <activity
             android:name=".MainActivity"
